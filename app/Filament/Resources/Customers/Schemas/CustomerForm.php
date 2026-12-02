@@ -15,7 +15,7 @@ class CustomerForm
                 TextInput::make('name')->label('Nombre')->required(),
                 TextInput::make('phone')->label('Teléfono')->tel(),
                 TextInput::make('address')->label('Dirección'),
-                TextInput::make('zone')->label('Zona'),
+                TextInput::make('zone')->label('Barrio'),
                 Toggle::make('active')->label('Activo')->default(true),
             ]);
     }

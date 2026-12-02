@@ -17,7 +17,7 @@ class CustomersTable
             ->columns([
                 TextColumn::make('name')->label('Nombre')->searchable()->sortable(),
                 TextColumn::make('phone')->label('Teléfono'),
-                TextColumn::make('zone')->label('Zona')->sortable(),
+                TextColumn::make('zone')->label('Barrio')->sortable(),
                 IconColumn::make('active')->label('Activo')->boolean(),
             ])
             ->recordActions([EditAction::make()])
