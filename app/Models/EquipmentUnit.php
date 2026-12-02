@@ -9,7 +9,7 @@ class EquipmentUnit extends Model
 {
     protected $fillable = [
         'product_id', 'serial', 'mac', 'status',
-        'location_id', 'purchase_date', 'warranty_until', 'notes',
+        'location_id', 'customer_id', 'purchase_date', 'warranty_until', 'notes',
     ];
 
     protected $casts = [
@@ -25,5 +25,10 @@ class EquipmentUnit extends Model
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
     }
 }

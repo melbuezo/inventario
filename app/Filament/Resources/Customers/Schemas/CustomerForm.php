@@ -12,7 +12,7 @@ class CustomerForm
     {
         return $schema
             ->components([
-                TextInput::make('name')->label('Nombre')->required(),
+                TextInput::make('name')->label('Nombre del titular')->required(),
                 TextInput::make('phone')->label('Teléfono')->tel(),
                 TextInput::make('address')->label('Dirección'),
                 TextInput::make('zone')->label('Barrio'),

@@ -48,12 +48,12 @@ class CustomerResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return 'Cliente';
+        return 'Instalación';
     }
 
     public static function getPluralModelLabel(): string
     {
-        return 'Clientes';
+        return 'Instalaciones';
     }
 
     public static function getNavigationGroup(): ?string
