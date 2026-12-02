@@ -45,4 +45,19 @@ class LocationResource extends Resource
             'edit' => EditLocation::route('/{record}/edit'),
         ];
     }
+
+    public static function getModelLabel(): string
+    {
+        return 'Ubicación';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Ubicaciones';
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Inventario';
+    }
 }

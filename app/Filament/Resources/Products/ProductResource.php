@@ -45,4 +45,19 @@ class ProductResource extends Resource
             'edit' => EditProduct::route('/{record}/edit'),
         ];
     }
+
+    public static function getModelLabel(): string
+    {
+        return 'Producto';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Productos';
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Catálogo';
+    }
 }

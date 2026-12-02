@@ -45,4 +45,19 @@ class EquipmentUnitResource extends Resource
             'edit' => EditEquipmentUnit::route('/{record}/edit'),
         ];
     }
+
+    public static function getModelLabel(): string
+    {
+        return 'Equipo con serie';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Equipos con serie';
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Inventario';
+    }
 }
