@@ -16,7 +16,6 @@ class CustomersTable
         return $table
             ->columns([
                 TextColumn::make('name')->label('Nombre')->searchable()->sortable(),
-                TextColumn::make('contract')->label('Contrato')->searchable(),
                 TextColumn::make('phone')->label('Teléfono'),
                 TextColumn::make('zone')->label('Zona')->sortable(),
                 IconColumn::make('active')->label('Activo')->boolean(),

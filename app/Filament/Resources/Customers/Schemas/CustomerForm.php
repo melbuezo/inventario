@@ -13,7 +13,6 @@ class CustomerForm
         return $schema
             ->components([
                 TextInput::make('name')->label('Nombre')->required(),
-                TextInput::make('contract')->label('N.º de contrato')->unique(ignoreRecord: true),
                 TextInput::make('phone')->label('Teléfono')->tel(),
                 TextInput::make('address')->label('Dirección'),
                 TextInput::make('zone')->label('Zona'),

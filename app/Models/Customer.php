@@ -7,6 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class Customer extends Model
 {
     protected $fillable = [
-        'name', 'contract', 'phone', 'address', 'zone', 'active',
+        'name', 'phone', 'address', 'zone', 'active',
     ];
 }
