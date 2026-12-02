@@ -16,7 +16,8 @@ class PurchasesTable
                 TextColumn::make('purchase_date')->label('Fecha')->date()->sortable(),
                 TextColumn::make('product.name')->label('Producto')->searchable(),
                 TextColumn::make('quantity')->label('Cantidad')->numeric(),
-                TextColumn::make('unit_cost')->label('Costo unitario')->money('GTQ'),
+                TextColumn::make('unit_cost')->label('Costo unitario')->prefix('Q ')->numeric(2),
+                TextColumn::make('total')->label('Total')->state(fn ($record) => $record->quantity * $record->unit_cost)->prefix('Q ')->numeric(2),
                 TextColumn::make('supplier')->label('Proveedor')->searchable(),
             ])
             ->recordActions([EditAction::make()]);
