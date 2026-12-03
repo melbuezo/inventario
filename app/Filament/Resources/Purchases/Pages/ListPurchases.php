@@ -15,5 +15,11 @@ class ListPurchases extends ListRecords
         return [
             CreateAction::make(),
         ];
+     }
+    protected function getFooterWidgets(): array
+    {
+        return [
+            \App\Livewire\ConsumoEnCompras::class,
+        ];
     }
 }
