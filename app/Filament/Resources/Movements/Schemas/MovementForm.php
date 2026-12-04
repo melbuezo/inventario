@@ -19,7 +19,7 @@ class MovementForm
         return $schema
             ->components([
                 Select::make('type')->label('Tipo de movimiento')
-                    ->options(Movement::TYPES)
+                    ->options(fn () => auth()->user()?->hasRole('administrador') ? Movement::TYPES : collect(Movement::TYPES)->except(['instalacion', 'retiro_cliente', 'baja'])->all())
                     ->required()->live()
                     ->afterStateUpdated(function (Set $set) {
                         $set('equipment_unit_id', null);

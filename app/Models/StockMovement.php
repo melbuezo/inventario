@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 class StockMovement extends Model
 {
     public const TYPES = [
-        'compra' => 'Compra',
+        'compra' => 'Recepción de compra',
         'entrega_tecnico' => 'Entrega a técnico',
         'devolucion' => 'Devolución a bodega',
         'consumo' => 'Consumo en instalación',

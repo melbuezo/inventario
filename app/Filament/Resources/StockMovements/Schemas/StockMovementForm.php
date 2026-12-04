@@ -18,12 +18,15 @@ class StockMovementForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $tipos = collect(StockMovement::TYPES)->except('compra')->all();
+        $esAdmin = fn (): bool => auth()->user()?->hasRole('administrador') ?? false;
 
         return $schema
             ->components([
                 Select::make('type')->label('Tipo de movimiento')
-                    ->options($tipos)->required()->live()
+                    ->options(fn () => $esAdmin()
+                        ? StockMovement::TYPES
+                        : collect(StockMovement::TYPES)->except(['consumo'])->all())
+                    ->required()->live()
                     ->afterStateUpdated(function (Set $set) {
                         $set('from_location_id', null);
                         $set('to_location_id', null);
@@ -39,16 +42,17 @@ class StockMovementForm
                         ->when($get('type') === 'entrega_tecnico', fn ($q) => $q->where('type', 'bodega'))
                         ->when(in_array($get('type'), ['devolucion', 'consumo']), fn ($q) => $q->whereIn('type', ['tecnico', 'vehiculo']))
                         ->pluck('name', 'id'))
-                    ->searchable()->required()->live()
-                    ->visible(fn (Get $get) => filled($get('type'))),
+                    ->searchable()->live()
+                    ->required(fn (Get $get) => $get('type') !== 'compra')
+                    ->visible(fn (Get $get) => filled($get('type')) && $get('type') !== 'compra'),
 
                 Select::make('to_location_id')
-                    ->label(fn (Get $get) => $get('type') === 'devolucion' ? 'Bodega que recibe' : 'Técnico que recibe')
+                    ->label(fn (Get $get) => in_array($get('type'), ['devolucion', 'compra'], true) ? 'Bodega que recibe' : 'Técnico que recibe')
                     ->options(fn (Get $get) => Location::where('active', true)
-                        ->whereIn('type', $get('type') === 'devolucion' ? ['bodega'] : ['tecnico', 'vehiculo'])
+                        ->whereIn('type', in_array($get('type'), ['devolucion', 'compra'], true) ? ['bodega'] : ['tecnico', 'vehiculo'])
                         ->pluck('name', 'id'))
                     ->searchable()->required()
-                    ->visible(fn (Get $get) => in_array($get('type'), ['entrega_tecnico', 'devolucion'], true)),
+                    ->visible(fn (Get $get) => in_array($get('type'), ['entrega_tecnico', 'devolucion', 'compra'], true)),
 
                 Select::make('customer_id')->label('Instalación')
                     ->options(fn () => Customer::where('active', true)->pluck('name', 'id'))

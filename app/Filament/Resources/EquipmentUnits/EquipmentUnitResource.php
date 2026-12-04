@@ -60,4 +60,10 @@ class EquipmentUnitResource extends Resource
     {
         return 'Inventario';
     }
+
+    public static function canViewAny(): bool { return auth()->user()?->hasAnyRole(['administrador', 'supervisor', 'bodeguero']) ?? false; }
+    public static function canCreate(): bool { return auth()->user()?->hasAnyRole(['administrador', 'bodeguero']) ?? false; }
+    public static function canEdit(\Illuminate\Database\Eloquent\Model $record): bool { return auth()->user()?->hasAnyRole(['administrador', 'bodeguero']) ?? false; }
+    public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool { return auth()->user()?->hasRole('administrador') ?? false; }
+    public static function canDeleteAny(): bool { return auth()->user()?->hasRole('administrador') ?? false; }
 }

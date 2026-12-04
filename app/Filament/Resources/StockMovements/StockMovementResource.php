@@ -68,4 +68,8 @@ class StockMovementResource extends Resource
     {
         return false;
     }
+
+    public static function canViewAny(): bool { return auth()->user()?->hasAnyRole(['administrador', 'supervisor', 'bodeguero']) ?? false; }
+    public static function canCreate(): bool { return auth()->user()?->hasAnyRole(['administrador', 'bodeguero']) ?? false; }
+    public static function canDeleteAny(): bool { return auth()->user()?->hasRole('administrador') ?? false; }
 }
