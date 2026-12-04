@@ -63,7 +63,7 @@ class PurchaseResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()?->hasAnyRole(['administrador', 'supervisor']) ?? false;
+        return auth()->user()?->hasRole('administrador') ?? false;
     }
 
     public static function canCreate(): bool
