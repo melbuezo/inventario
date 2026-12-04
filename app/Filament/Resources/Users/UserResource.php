@@ -60,4 +60,9 @@ class UserResource extends Resource
     {
         return 'Administración';
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->hasRole('administrador') ?? false;
+    }
 }

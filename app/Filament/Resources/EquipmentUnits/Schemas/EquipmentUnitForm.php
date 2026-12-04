@@ -12,6 +12,10 @@ class EquipmentUnitForm
 {
     public static function configure(Schema $schema): Schema
     {
+        // Al editar, solo el administrador puede cambiar estado y ubicación a mano
+        $bloqueado = fn (string $operation): bool => $operation === 'edit'
+            && ! (auth()->user()?->hasRole('administrador') ?? false);
+
         return $schema
             ->components([
                 Select::make('product_id')->label('Producto')
@@ -24,13 +28,17 @@ class EquipmentUnitForm
                 Select::make('status')->label('Estado')->options([
                     'en_bodega' => 'En bodega',
                     'con_tecnico' => 'Con técnico',
-                    'instalado' => 'Instalado en cliente',
+                    'instalado' => 'Instalado',
                     'en_reparacion' => 'En reparación',
                     'danado' => 'Dañado',
                     'baja' => 'Dado de baja',
-                ])->required()->default('en_bodega'),
+                ])->required()->default('en_bodega')
+                    ->disabled($bloqueado)
+                    ->helperText(fn (string $operation) => $operation === 'edit'
+                        ? 'Para cambiarlo, registra un movimiento.' : null),
                 Select::make('location_id')->label('Ubicación actual')
-                    ->relationship('location', 'name')->searchable()->preload(),
+                    ->relationship('location', 'name')->searchable()->preload()
+                    ->disabled($bloqueado),
                 DatePicker::make('purchase_date')->label('Fecha de compra'),
                 DatePicker::make('warranty_until')->label('Garantía hasta'),
                 Textarea::make('notes')->label('Notas'),
