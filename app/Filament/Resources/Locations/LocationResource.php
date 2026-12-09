@@ -56,6 +56,12 @@ class LocationResource extends Resource
         return 'Ubicaciones';
     }
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return parent::shouldRegisterNavigation()
+            && ! (auth()->user()?->hasRole('bodeguero') ?? false);
+    }
+
     public static function getNavigationGroup(): ?string
     {
         return 'Inventario';

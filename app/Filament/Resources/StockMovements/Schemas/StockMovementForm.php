@@ -26,6 +26,7 @@ class StockMovementForm
                     ->options(fn () => $esAdmin()
                         ? StockMovement::TYPES
                         : collect(StockMovement::TYPES)->except(['consumo'])->all())
+                    ->default(fn () => in_array(request('movimiento'), ['compra', 'entrega_tecnico', 'devolucion'], true) ? request('movimiento') : null)
                     ->required()->live()
                     ->afterStateUpdated(function (Set $set) {
                         $set('from_location_id', null);
@@ -34,7 +35,11 @@ class StockMovementForm
                     }),
 
                 Select::make('product_id')->label('Material')
-                    ->options(fn () => Product::where('type', 'consumible')->where('active', true)->pluck('name', 'id'))
+                    ->options(fn () => Product::query()->where('type', 'consumible')->where('active', true)
+                        ->orderBy('name')->get()->mapWithKeys(fn (Product $product) => [
+                            $product->id => view('filament.forms.product-option', ['product' => $product])->render(),
+                        ]))
+                    ->allowHtml()
                     ->searchable()->required()->live(),
 
                 Select::make('from_location_id')->label('Sale de')
@@ -66,7 +71,7 @@ class StockMovementForm
                         }
                         $unidad = Product::find($get('product_id'))?->unit;
 
-                        return 'Disponible ahí: ' . number_format(StockMovement::stockAt($get('product_id'), $get('from_location_id')), 2) . ' ' . $unidad;
+                        return 'Disponible ahí: '.number_format(StockMovement::stockAt($get('product_id'), $get('from_location_id')), 2).' '.$unidad;
                     }),
 
                 DatePicker::make('movement_date')->label('Fecha')->default(now())->required(),

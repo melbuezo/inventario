@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -24,6 +25,11 @@ class ProductForm
                 ])->required(),
                 TextInput::make('unit')->label('Unidad (unidad, metros, bobina)')->required()->default('unidad'),
                 TextInput::make('min_stock')->label('Stock mínimo')->numeric()->default(0),
+                FileUpload::make('photo')->label('Foto del producto')
+                    ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->disk('public')->directory('productos')->visibility('public')
+                    ->maxSize(5120)->preventFilePathTampering()
+                    ->helperText('Selecciona una foto JPG, PNG o WebP de hasta 5 MB.'),
                 Toggle::make('active')->label('Activo')->default(true),
             ]);
     }

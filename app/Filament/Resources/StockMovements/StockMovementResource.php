@@ -54,6 +54,12 @@ class StockMovementResource extends Resource
         return 'Movimientos de material';
     }
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return parent::shouldRegisterNavigation()
+            && ! (auth()->user()?->hasRole('bodeguero') ?? false);
+    }
+
     public static function getNavigationGroup(): ?string
     {
         return 'Inventario';

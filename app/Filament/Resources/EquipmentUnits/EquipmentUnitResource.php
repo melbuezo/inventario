@@ -56,6 +56,12 @@ class EquipmentUnitResource extends Resource
         return 'Equipos con serie';
     }
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return parent::shouldRegisterNavigation()
+            && ! (auth()->user()?->hasRole('bodeguero') ?? false);
+    }
+
     public static function getNavigationGroup(): ?string
     {
         return 'Inventario';

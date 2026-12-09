@@ -20,6 +20,7 @@ class MovementForm
             ->components([
                 Select::make('type')->label('Tipo de movimiento')
                     ->options(fn () => auth()->user()?->hasRole('administrador') ? Movement::TYPES : collect(Movement::TYPES)->except(['instalacion', 'retiro_cliente', 'baja'])->all())
+                    ->default(fn () => in_array(request('movimiento'), ['entrega_tecnico', 'devolucion_bodega'], true) ? request('movimiento') : null)
                     ->required()->live()
                     ->afterStateUpdated(function (Set $set) {
                         $set('equipment_unit_id', null);
@@ -31,7 +32,13 @@ class MovementForm
                     ->options(fn (Get $get) => EquipmentUnit::query()->with('product')
                         ->whereIn('status', Movement::ALLOWED_FROM[$get('type')] ?? [])
                         ->get()
-                        ->mapWithKeys(fn ($u) => [$u->id => "{$u->serial} — {$u->product?->name}"]))
+                        ->mapWithKeys(fn (EquipmentUnit $unit) => [
+                            $unit->id => view('filament.forms.product-option', [
+                                'product' => $unit->product,
+                                'serial' => $unit->serial,
+                            ])->render(),
+                        ]))
+                    ->allowHtml()
                     ->searchable()->required()
                     ->visible(fn (Get $get) => filled($get('type'))),
 

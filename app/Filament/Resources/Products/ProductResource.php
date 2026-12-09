@@ -56,6 +56,12 @@ class ProductResource extends Resource
         return 'Productos';
     }
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return parent::shouldRegisterNavigation()
+            && ! (auth()->user()?->hasRole('bodeguero') ?? false);
+    }
+
     public static function getNavigationGroup(): ?string
     {
         return 'Catálogo';
@@ -64,6 +70,17 @@ class ProductResource extends Resource
     public static function canViewAny(): bool { return auth()->user()?->hasAnyRole(['administrador', 'supervisor', 'bodeguero', 'tecnico']) ?? false; }
     public static function canCreate(): bool { return auth()->user()?->hasAnyRole(['administrador']) ?? false; }
     public static function canEdit(\Illuminate\Database\Eloquent\Model $record): bool { return auth()->user()?->hasAnyRole(['administrador']) ?? false; }
-    public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool { return auth()->user()?->hasRole('administrador') ?? false; }
-    public static function canDeleteAny(): bool { return auth()->user()?->hasRole('administrador') ?? false; }
+    public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool
+    {
+    return static::canDeleteAny();
+    }
+
+    public static function canDeleteAny(): bool
+    {
+    $user = auth()->user();
+
+    return $user !== null
+        && $user->hasRole('administrador')
+        && ! $user->hasRole('bodeguero');
+    }
 }

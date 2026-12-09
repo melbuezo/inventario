@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\EquipmentUnits\Schemas;
 
+use App\Models\Product;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -20,7 +21,8 @@ class EquipmentUnitForm
             ->components([
                 Select::make('product_id')->label('Producto')
                     ->relationship('product', 'name', fn ($query) => $query->where('type', 'serializado'))
-                    ->searchable()->preload()->required(),
+                    ->getOptionLabelFromRecordUsing(fn (Product $record) => view('filament.forms.product-option', ['product' => $record])->render())
+                    ->searchable(['name', 'code'])->preload()->allowHtml()->required(),
                 TextInput::make('serial')->label('Número de serie')
                     ->required()->unique(ignoreRecord: true),
                 TextInput::make('mac')->label('MAC')

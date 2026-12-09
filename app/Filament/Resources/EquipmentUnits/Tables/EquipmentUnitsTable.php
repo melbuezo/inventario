@@ -45,7 +45,7 @@ class EquipmentUnitsTable
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([
-                BulkActionGroup::make([DeleteBulkAction::make()]),
+                BulkActionGroup::make([DeleteBulkAction::make()->authorize(fn (): bool => auth()->user()?->hasRole('administrador') && ! auth()->user()->hasRole('bodeguero'))]),
             ]);
     }
 }
