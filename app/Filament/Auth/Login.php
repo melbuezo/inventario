@@ -2,6 +2,7 @@
 
 namespace App\Filament\Auth;
 
+use App\Models\AccessEvent;
 use Filament\Auth\Pages\Login as FilamentLogin;
 use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use Filament\Schemas\Components\Component;
@@ -58,6 +59,7 @@ class Login extends FilamentLogin
     {
         $key = $this->attemptKey();
         $attempts = RateLimiter::hit($key, 900);
+        AccessEvent::record(null, $key, $attempts);
         Log::warning('Acceso fallido al inventario', [
             'ip' => request()->ip(), 'referencia' => $key, 'intentos' => $attempts,
         ]);
@@ -82,6 +84,7 @@ class Login extends FilamentLogin
             if ($response !== null) {
                 RateLimiter::clear($key);
                 Log::info('Acceso al inventario', ['usuario' => auth()->id(), 'ip' => request()->ip()]);
+                AccessEvent::record(auth()->id());
             }
             return $response;
         } finally {
