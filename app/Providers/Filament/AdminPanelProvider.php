@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('')
             ->login(Login::class)
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.idle'))
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => view('filament.login-logo'))
             ->brandName('Telerax Inventario')
             ->font('Poppins')
